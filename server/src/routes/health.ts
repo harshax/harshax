@@ -1,0 +1,12 @@
+import { Router, Request, Response } from 'express';
+
+export const healthRouter = Router();
+
+healthRouter.get('/', (req: Request, res: Response) => {
+  res.json({
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    version: '0.1.0',
+  });
+});
